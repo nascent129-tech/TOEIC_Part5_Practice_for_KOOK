@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOEIC Part 5 — Set 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1321;
+  --surface:#131c2e;
+  --card:#192235;
+  --card2:#1e2a3d;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --violet:#a78bfa;
+  --violet-d:#7c3aed;
+  --violet-bg:rgba(167,139,250,0.10);
+  --violet-bg2:rgba(167,139,250,0.18);
+  --teal:#2dd4bf;
+  --sky:#38bdf8;
+  --rose:#fb7185;
+  --amber:#fbbf24;
+  --green:#4ade80;
+  --green-bg:rgba(74,222,128,0.10);
+  --red-bg:rgba(251,113,133,0.10);
+  --text:#e8edf5;
+  --muted:rgba(232,237,245,0.50);
+  --muted2:rgba(232,237,245,0.30);
+  --r:12px;
+  --r2:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+.th{font-family:'Sarabun',sans-serif}
+
+/* ── HEADER ── */
+.hdr{
+  padding:48px 24px 40px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(124,58,237,0.08) 0%,transparent 100%);
+}
+.hdr-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--violet-bg);border:1px solid rgba(167,139,250,0.3);
+  color:var(--violet);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:20px;
+}
+.hdr h1{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1.15;margin-bottom:8px}
+.hdr h1 span{color:var(--violet)}
+.hdr-sub{color:var(--muted);font-size:.88rem;font-weight:400;margin-bottom:24px}
+.hdr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border2);
+  color:var(--muted);font-size:.78rem;font-weight:500;
+  padding:5px 12px;border-radius:99px;
+}
+.chip span{color:var(--text)}
+
+/* ── STATS BAR ── */
+.stats{
+  display:flex;gap:0;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.stat{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:16px 8px;gap:3px;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-val{font-size:1.4rem;font-weight:700;color:#fff;line-height:1}
+.stat-val.green{color:var(--green)}
+.stat-val.red{color:var(--rose)}
+.stat-lbl{font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+
+/* ── PROGRESS ── */
+.prog-wrap{padding:0 0 20px;background:var(--surface)}
+.prog-track{height:3px;background:rgba(255,255,255,0.06)}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--violet-d),var(--violet));transition:width .4s ease;border-radius:0 3px 3px 0}
+.prog-labels{display:flex;justify-content:space-between;padding:10px 20px 0;font-size:.75rem;color:var(--muted)}
+
+/* ── MAIN ── */
+.main{max-width:720px;margin:0 auto;padding:28px 16px 80px}
+
+/* ── QUESTION CARD ── */
+.q-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--r2);
+  overflow:hidden;
+  margin-bottom:24px;
+  animation:fadeUp .25s ease;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.q-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  background:rgba(255,255,255,0.025);
+  border-bottom:1px solid var(--border);
+}
+.q-num{font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.q-cat{
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;
+  background:var(--violet-bg);color:var(--violet);
+  padding:3px 10px;border-radius:99px;border:1px solid rgba(167,139,250,0.25);
+}
+
+.q-body{padding:24px 20px 20px}
+.q-text{
+  font-size:1.05rem;font-weight:500;color:#fff;
+  line-height:1.75;margin-bottom:22px;
+  letter-spacing:.01em;
+}
+.q-blank{
+  display:inline-block;
+  border-bottom:2px solid var(--violet);
+  padding:0 4px;min-width:80px;text-align:center;
+  color:var(--violet);font-weight:700;
+}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  cursor:pointer;
+  transition:all .15s;
+  user-select:none;
+}
+.opt:hover{background:var(--violet-bg);border-color:rgba(167,139,250,0.35)}
+.opt.selected{background:var(--violet-bg2);border-color:var(--violet)}
+.opt.correct{background:var(--green-bg);border-color:rgba(74,222,128,0.4)}
+.opt.wrong{background:var(--red-bg);border-color:rgba(251,113,133,0.4)}
+.opt.reveal-correct{background:var(--green-bg);border-color:rgba(74,222,128,0.4)}
+.opt-letter{
+  width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;flex-shrink:0;
+  background:rgba(255,255,255,0.06);color:var(--muted);
+  transition:all .15s;
+}
+.opt.selected .opt-letter{background:var(--violet-d);color:#fff}
+.opt.correct .opt-letter,.opt.reveal-correct .opt-letter{background:#16a34a;color:#fff}
+.opt.wrong .opt-letter{background:#be123c;color:#fff}
+.opt-text{font-size:.95rem;font-weight:500;color:var(--text)}
+.opt.correct .opt-text,.opt.reveal-correct .opt-text{color:var(--green)}
+.opt.wrong .opt-text{color:var(--rose)}
+
+/* ── EXPLANATION ── */
+.exp-wrap{
+  margin-top:16px;
+  background:rgba(167,139,250,0.06);
+  border:1px solid rgba(167,139,250,0.18);
+  border-radius:var(--r);
+  overflow:hidden;
+  display:none;
+}
+.exp-wrap.show{display:block;animation:fadeUp .2s ease}
+.exp-head{
+  padding:10px 16px;
+  background:rgba(167,139,250,0.08);
+  border-bottom:1px solid rgba(167,139,250,0.15);
+  display:flex;align-items:center;gap:8px;
+}
+.exp-head-lbl{font-size:.72rem;font-weight:700;color:var(--violet);letter-spacing:.1em;text-transform:uppercase}
+.exp-body{padding:14px 16px}
+.exp-text{font-size:.88rem;color:var(--muted);line-height:1.7;white-space:pre-line}
+.exp-text .th{font-size:.9rem;color:rgba(232,237,245,0.75)}
+
+.vocab-list{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.vocab-item{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:8px 12px;
+  background:rgba(255,255,255,0.03);
+  border-radius:8px;border-left:2px solid var(--teal);
+}
+.vocab-term{font-size:.82rem;font-weight:600;color:var(--teal);min-width:140px;flex-shrink:0}
+.vocab-def{font-size:.82rem;color:var(--muted);font-family:'Sarabun',sans-serif}
+
+/* ── NAV ── */
+.nav-row{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.nav-info{font-size:.82rem;color:var(--muted)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Lexend',sans-serif;
+  font-size:.88rem;font-weight:600;
+  padding:11px 20px;border-radius:var(--r);
+  border:1px solid var(--border2);
+  background:rgba(255,255,255,0.04);
+  color:var(--text);cursor:pointer;
+  transition:all .15s;
+  text-decoration:none;
+}
+.btn:hover{background:rgba(255,255,255,0.08);border-color:var(--border2)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn-violet{background:var(--violet-d);border-color:var(--violet-d);color:#fff}
+.btn-violet:hover{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.btn-sm{padding:8px 14px;font-size:.8rem}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn-ghost:hover{background:rgba(255,255,255,0.04);color:var(--text);border-color:var(--border)}
+
+/* ── RESULT SCREEN ── */
+.result-screen{display:none;padding:48px 24px;text-align:center}
+.result-screen.show{display:block;animation:fadeUp .3s ease}
+.result-circle{
+  width:120px;height:120px;border-radius:50%;
+  margin:0 auto 24px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:3px solid var(--violet);
+  background:var(--violet-bg);
+}
+.result-pct{font-size:2rem;font-weight:800;color:#fff;line-height:1}
+.result-sub-txt{font-size:.72rem;color:var(--violet);font-weight:600;letter-spacing:.05em}
+.result-title{font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:8px}
+.result-msg{color:var(--muted);font-size:.9rem;margin-bottom:32px;font-family:'Sarabun',sans-serif}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px}
+.result-stat{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r);padding:16px 8px;text-align:center;
+}
+.result-stat-val{font-size:1.6rem;font-weight:800;color:#fff;line-height:1;margin-bottom:4px}
+.result-stat-val.g{color:var(--green)}
+.result-stat-val.r{color:var(--rose)}
+.result-stat-lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+.cat-breakdown{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:20px;text-align:left;margin-bottom:32px;
+}
+.cat-title{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat-row:last-child{margin-bottom:0}
+.cat-name{font-size:.82rem;font-weight:500;color:var(--text);min-width:130px;flex-shrink:0}
+.cat-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden}
+.cat-bar-fill{height:100%;border-radius:99px;background:var(--violet);transition:width .5s ease}
+.cat-score{font-size:.78rem;font-weight:600;color:var(--muted);min-width:36px;text-align:right}
+
+/* ── ALL ANSWERS VIEW ── */
+.all-answers{display:none}
+.all-answers.show{display:block}
+.ans-q{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r2);margin-bottom:14px;overflow:hidden;
+}
+.ans-q-head{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;background:rgba(255,255,255,0.025);
+  border-bottom:1px solid var(--border);
+}
+.ans-status{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0}
+.ans-status.ok{background:#16a34a;color:#fff}
+.ans-status.no{background:#be123c;color:#fff}
+.ans-status.skip{background:rgba(255,255,255,0.1);color:var(--muted)}
+.ans-q-num{font-size:.78rem;font-weight:700;color:var(--muted)}
+.ans-q-cat{font-size:.7rem;background:var(--violet-bg);color:var(--violet);padding:2px 8px;border-radius:99px;border:1px solid rgba(167,139,250,0.2)}
+.ans-q-body{padding:14px 16px}
+.ans-q-text{font-size:.88rem;color:var(--text);margin-bottom:10px;line-height:1.6}
+.ans-detail{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.ans-detail-item{font-size:.78rem}
+.ans-detail-lbl{color:var(--muted);margin-right:4px}
+.ans-detail-val{font-weight:600;color:var(--text)}
+.ans-detail-val.ok{color:var(--green)}
+.ans-detail-val.no{color:var(--rose)}
+.ans-exp{font-size:.8rem;color:var(--muted);line-height:1.65;white-space:pre-line;border-top:1px solid var(--border);padding-top:10px;font-family:'Sarabun',sans-serif}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top{
+  position:fixed;bottom:24px;right:24px;
+  width:40px;height:40px;border-radius:50%;
+  background:var(--violet-d);border:none;
+  color:#fff;font-size:1rem;
+  cursor:pointer;display:none;
+  align-items:center;justify-content:center;
+  z-index:100;transition:all .2s;
+}
+.scroll-top.show{display:flex}
+.scroll-top:hover{background:#6d28d9;transform:translateY(-2px)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px){
+  .main{padding:20px 12px 60px}
+  .hdr{padding:36px 16px 28px}
+  .stats{overflow-x:auto}
+  .stat{min-width:70px;padding:12px 6px}
+  .q-body{padding:18px 14px 14px}
+  .q-text{font-size:.95rem}
+  .nav-row{flex-wrap:wrap;gap:8px}
+  .result-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-badge">✦ TOEIC Preparation</div>
+  <h1>Part 5 Practice<br><span>Set 2</span></h1>
+  <p class="hdr-sub th">แบบฝึกหัด Incomplete Sentences · 40 ข้อ · พร้อมเฉลยและคำอธิบายภาษาไทย</p>
+  <div class="hdr-chips">
+    <div class="chip">📝 <span>40 ข้อ</span></div>
+    <div class="chip">🧠 <span>Grammar & Vocabulary</span></div>
+    <div class="chip">✅ <span>Instant Feedback</span></div>
+    <div class="chip">📖 <span>Thai Explanation</span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats" id="stats-bar">
+  <div class="stat">
+    <div class="stat-val" id="stat-score">0 / 40</div>
+    <div class="stat-lbl th">คะแนน</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val" id="stat-q">1 / 40</div>
+    <div class="stat-lbl th">ข้อที่</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val green" id="stat-correct">0</div>
+    <div class="stat-lbl th">ถูก</div>
+  </div>
+  <div class="stat">
+    <div class="stat-val red" id="stat-wrong">0</div>
+    <div class="stat-lbl th">ผิด</div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="prog-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:2.5%"></div></div>
+  <div class="prog-labels">
+    <span id="prog-done">0 / 40 answered</span>
+    <span id="prog-pct">0%</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="main-content">
+
+  <!-- QUESTION CARD -->
+  <div class="q-card" id="q-card">
+    <div class="q-header">
+      <div class="q-num" id="q-num-label">Question 1 of 40</div>
+      <div class="q-cat" id="q-cat-label">—</div>
+    </div>
+    <div class="q-body">
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="opts-wrap"></div>
+      <div class="exp-wrap" id="exp-wrap">
+        <div class="exp-head">
+          <div class="exp-head-lbl">คำอธิบาย</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-text th" id="exp-text"></div>
+          <div class="vocab-list" id="vocab-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-row" id="nav-row">
+    <button class="btn" id="btn-prev" onclick="go(-1)" disabled>← ก่อนหน้า</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-sm" onclick="skipQ()" id="btn-skip">ข้าม</button>
+      <button class="btn btn-violet" id="btn-next" onclick="go(1)">ถัดไป →</button>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="result-screen" id="result-screen">
+    <div class="result-circle">
+      <div class="result-pct" id="res-pct">—</div>
+      <div class="result-sub-txt">SCORE</div>
+    </div>
+    <div class="result-title" id="res-title">—</div>
+    <div class="result-msg th" id="res-msg">—</div>
+    <div class="result-grid">
+      <div class="result-stat"><div class="result-stat-val g" id="res-correct">0</div><div class="result-stat-lbl">ถูก</div></div>
+      <div class="result-stat"><div class="result-stat-val r" id="res-wrong">0</div><div class="result-stat-lbl">ผิด</div></div>
+      <div class="result-stat"><div class="result-stat-val" id="res-skip" style="color:var(--amber)">0</div><div class="result-stat-lbl">ข้าม</div></div>
+    </div>
+    <div class="cat-breakdown">
+      <div class="cat-title">ผลแยกตามหมวดไวยากรณ์</div>
+      <div id="cat-rows"></div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-violet" onclick="showAllAnswers()">ดูเฉลยทุกข้อ</button>
+      <button class="btn" onclick="restartQuiz()">🔄 เริ่มใหม่</button>
+    </div>
+  </div>
+
+  <!-- ALL ANSWERS -->
+  <div class="all-answers" id="all-answers">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+      <div style="font-size:1rem;font-weight:700;color:#fff">เฉลยทุกข้อ</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost btn-sm" onclick="backToResult()">← กลับ</button>
+        <button class="btn btn-sm" onclick="restartQuiz()">🔄 เริ่มใหม่</button>
+      </div>
+    </div>
+    <div id="all-answers-list"></div>
+  </div>
+
+</div>
+
+<button class="scroll-top" id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+const Q = [
+  {id:1,cat:"Word Form",text:"The financial director gave a _______ presentation on the company's projected earnings for the next fiscal year.",opts:["comprehend","comprehensive","comprehensively","comprehension"],ans:1,exp:"ต้องการ adjective ขยาย noun presentation\n• comprehensive (adj.) = ครอบคลุม, ละเอียด\n• comprehensively (adv.) ขยาย verb ไม่ใช่ noun",vocab:[["comprehensive","ครอบคลุม, ละเอียด (adj.)"],["projected earnings","ผลกำไรที่คาดการณ์ไว้"],["fiscal year","ปีงบประมาณ"]]},
+  {id:2,cat:"Preposition",text:"The board was divided _______ opinion on whether to proceed with the acquisition.",opts:["in","on","by","with"],ans:0,exp:"be divided in opinion = มีความเห็นแตกต่างกัน\n• เป็น fixed expression\n• ไม่ใช้ divided on opinion หรือ divided by opinion",vocab:[["be divided in opinion","มีความเห็นแตกต่างกัน"],["acquisition","การซื้อกิจการ"],["proceed with","ดำเนินการต่อ"]]},
+  {id:3,cat:"Verb Tense",text:"When the auditors arrived at the office, the accounting team _______ the quarterly reports for over six hours.",opts:["was preparing","prepared","have been preparing","had been preparing"],ans:3,exp:"When + Past Simple แสดงว่ามีเหตุการณ์สองอย่างในอดีต\nเหตุการณ์ที่เกิดต่อเนื่องก่อนหน้าใช้ Past Perfect Continuous (had been + V-ing)",vocab:[["had been preparing","Past Perfect Continuous — ทำมาต่อเนื่องก่อนเหตุการณ์ในอดีต"],["auditor","ผู้ตรวจสอบบัญชี"],["quarterly report","รายงานรายไตรมาส"]]},
+  {id:4,cat:"Conjunction",text:"The project was completed on schedule _______ the team faced several unexpected technical setbacks.",opts:["although","due to","so that","provided that"],ans:0,exp:"although + clause แสดงความขัดแย้ง (ทั้งที่...)\n• due to + noun phrase\n• so that/provided that แสดงวัตถุประสงค์หรือเงื่อนไข",vocab:[["although","ทั้งที่ / แม้ว่า (ตามด้วย clause)"],["setback","อุปสรรค, ความล้มเหลวชั่วคราว"],["on schedule","ตามกำหนด"]]},
+  {id:5,cat:"Passive Voice",text:"Employees _______ to submit their expense reports by the fifteenth of each month.",opts:["require","are required","have required","requiring"],ans:1,exp:"ประธาน Employees ถูกกำหนด ต้องใช้ Passive Voice\n• are required to + V1 = ถูกกำหนดให้ต้อง...",vocab:[["are required to","ถูกกำหนดให้ต้อง (Passive)"],["expense report","รายงานค่าใช้จ่าย"],["submit","ส่ง, ยื่น"]]},
+  {id:6,cat:"Word Form",text:"The committee members reached a _______ decision after three hours of deliberation.",opts:["unanimous","unanimously","unanimity","unanimousness"],ans:0,exp:"ต้องการ adjective ขยาย noun decision\n• unanimous (adj.) = เป็นเอกฉันท์\n• unanimously (adv.) ขยาย verb",vocab:[["unanimous","เป็นเอกฉันท์ (adj.)"],["deliberation","การพิจารณา, การปรึกษาหารือ"],["decision","การตัดสินใจ"]]},
+  {id:7,cat:"Relative Clause",text:"The CFO presented the revised budget proposal, _______ had been reviewed and approved by all department heads.",opts:["that","which","who","whose"],ans:1,exp:"Non-defining relative clause (มี comma) ใช้ which ไม่ใช้ that\n• which แทน the revised budget proposal (สิ่งของ)\n• who แทนคนเท่านั้น",vocab:[["which (non-defining)","ซึ่ง... (ใช้กับสิ่งของในอนุประโยคที่มี comma)"],["budget proposal","ข้อเสนองบประมาณ"],["department head","หัวหน้าแผนก"]]},
+  {id:8,cat:"Preposition",text:"The company is committed _______ reducing its carbon footprint by thirty percent over the next decade.",opts:["for","on","to","about"],ans:2,exp:"be committed to + V-ing = มุ่งมั่นต่อ...\n• to ในที่นี้เป็น preposition ไม่ใช่ to-infinitive จึงตามด้วย V-ing",vocab:[["be committed to + V-ing","มุ่งมั่นต่อ..."],["carbon footprint","รอยเท้าคาร์บอน (ปริมาณการปล่อยคาร์บอนที่เกิดขึ้น)"],["decade","ทศวรรษ (10 ปี)"]]},
+  {id:9,cat:"Pronoun",text:"_______ attending the compliance seminar must register through the company portal by Thursday.",opts:["Whoever","Anyone","Those","Each"],ans:2,exp:"Those + who/attending = ผู้ที่... ทำหน้าที่ demonstrative pronoun\n• whoever ตามด้วย clause ไม่ใช่ V-ing\n• each/anyone ใช้ singular verb",vocab:[["those + V-ing / who","ผู้ที่... (demonstrative pronoun)"],["compliance","การปฏิบัติตามกฎ"],["register","ลงทะเบียน"]]},
+  {id:10,cat:"Conditional",text:"If the logistics team _______ the shipping schedules more carefully, the delivery delays could have been avoided.",opts:["monitored","had monitored","would monitor","has monitored"],ans:1,exp:"Third Conditional: If + had + V3, would have + V3\nสมมติเหตุการณ์ในอดีตที่ไม่เกิดขึ้นจริง\n• monitored (Past Simple) ใช้ใน Second Conditional",vocab:[["had monitored","Third Conditional — ถ้าได้ตรวจสอบ (แต่ไม่ได้ทำ)"],["logistics","โลจิสติกส์"],["shipping schedule","ตารางการจัดส่ง"]]},
+  {id:11,cat:"Word Form",text:"The legal team advised against signing the contract without first seeking _______ counsel.",opts:["legally","legality","legalize","legal"],ans:3,exp:"ต้องการ adjective ขยาย noun counsel\n• legal (adj.) = ทางกฎหมาย\n• legally (adv.) ขยาย verb",vocab:[["legal","ทางกฎหมาย (adj.)"],["counsel","คำปรึกษา, ที่ปรึกษา"],["advise against","แนะนำไม่ให้ทำ"]]},
+  {id:12,cat:"Verb Form",text:"The HR manager suggested _______ the recruitment process to attract more qualified candidates.",opts:["streamline","to streamline","streamlined","streamlining"],ans:3,exp:"suggest + V-ing (gerund) เป็น pattern บังคับ\n• ไม่ใช้ suggest + to-infinitive\n• เช่นเดียวกับ recommend, avoid, consider",vocab:[["suggest + V-ing","แนะนำให้ทำ... (ตามด้วย gerund)"],["streamline","ทำให้มีประสิทธิภาพมากขึ้น, ปรับปรุงกระบวนการ"],["qualified","มีคุณสมบัติ"]]},
+  {id:13,cat:"Conjunction",text:"The shipment will be dispatched tomorrow _______ customs clearance is approved by this afternoon.",opts:["unless","whereas","because","provided that"],ans:3,exp:"provided that = ภายใต้เงื่อนไขที่ว่า แสดงเงื่อนไขที่ต้องเป็นจริงก่อน\n• unless = ยกเว้นว่า (negative condition)",vocab:[["provided that","ภายใต้เงื่อนไขที่ว่า"],["dispatch","จัดส่ง"],["customs clearance","การผ่านพิธีการศุลกากร"]]},
+  {id:14,cat:"Verb Tense",text:"The company _______ its operations in Southeast Asia since opening its first regional office in 2015.",opts:["expanded","was expanding","expands","has been expanding"],ans:3,exp:"since + จุดเวลาในอดีต + การกระทำต่อเนื่องถึงปัจจุบัน\n= Present Perfect Continuous (has been + V-ing)",vocab:[["has been expanding","ขยายมาอย่างต่อเนื่อง (Present Perfect Continuous)"],["operations","การดำเนินงาน"],["regional office","สำนักงานภูมิภาค"]]},
+  {id:15,cat:"Word Form",text:"The new policy is intended to foster a more _______ work environment across all departments.",opts:["collaborate","collaboration","collaborative","collaboratively"],ans:2,exp:"ต้องการ adjective ขยาย noun environment\n• collaborative (adj.) = ที่เน้นการทำงานร่วมกัน",vocab:[["collaborative","ที่เน้นความร่วมมือ (adj.)"],["foster","ส่งเสริม, บ่มเพาะ"],["work environment","สภาพแวดล้อมการทำงาน"]]},
+  {id:16,cat:"Preposition",text:"The keynote speaker elaborated _______ the challenges facing the renewable energy sector.",opts:["about","for","on","with"],ans:2,exp:"elaborate on = ขยายความเพิ่มเติมเกี่ยวกับ\n• เป็น fixed collocation\n• ไม่ใช้ elaborate about",vocab:[["elaborate on","อธิบายเพิ่มเติมเกี่ยวกับ"],["keynote speaker","วิทยากรหลัก"],["renewable energy","พลังงานหมุนเวียน"]]},
+  {id:17,cat:"Pronoun",text:"Of the three candidates shortlisted for the position, _______ had the exact combination of skills the company required.",opts:["none","neither","each","no one"],ans:0,exp:"none of the three = ไม่มีคนใดเลยในสาม\n• neither ใช้กับสองคนเท่านั้น\n• each ให้ความหมายบวก\n• no one ไม่นิยมใช้กับ of the three",vocab:[["none of","ไม่มีคนใดเลย (จากสามขึ้นไป)"],["shortlist","คัดเลือกรายชื่อ"],["combination","การผสมผสาน"]]},
+  {id:18,cat:"Causative",text:"The director had the annual budget _______ by an independent auditing firm before releasing it to shareholders.",opts:["review","reviewing","to review","reviewed"],ans:3,exp:"Causative: have + object + V3 (past participle)\n• เมื่อ object ถูกกระทำ\n• have the budget reviewed = ให้ตรวจสอบงบประมาณ",vocab:[["have + object + V3","Causative Passive — ให้ทำกับสิ่งของ"],["auditing firm","บริษัทตรวจสอบบัญชี"],["shareholder","ผู้ถือหุ้น"]]},
+  {id:19,cat:"Word Form",text:"Increased consumer demand has led to a significant _______ in production costs across the industry.",opts:["risen","raise","rise","rising"],ans:2,exp:"a rise in = การเพิ่มขึ้นของ (noun)\n• rise เป็น noun ที่ถูกต้อง\n• raise ในฐานะ noun หมายถึงการขึ้นเงินเดือน",vocab:[["a rise in","การเพิ่มขึ้นของ (noun)"],["consumer demand","ความต้องการของผู้บริโภค"],["production costs","ต้นทุนการผลิต"]]},
+  {id:20,cat:"Relative Clause",text:"The warehouse _______ the goods were stored was not equipped with proper temperature controls.",opts:["which","that","where","in that"],ans:2,exp:"where ใช้แทน place ทำหน้าที่ adverb of place\n• the warehouse where the goods were stored = โกดังที่สินค้าถูกเก็บไว้",vocab:[["where","ซึ่ง...ที่นั่น (relative adverb of place)"],["warehouse","โกดัง, คลังสินค้า"],["temperature control","การควบคุมอุณหภูมิ"]]},
+  {id:21,cat:"Verb Form",text:"The quality control manager insists that every batch of products _______ tested before leaving the facility.",opts:["is","be","was","were"],ans:1,exp:"Subjunctive mood หลัง insist that + subject + base verb (be)\n• ไม่ผันตาม subject\n• ใช้ be ไม่ใช่ is หรือ was",vocab:[["subjunctive: insist that + be","อารมณ์สมมติหลัง insist"],["batch","ชุด, ล็อต (ของสินค้า)"],["facility","โรงงาน, สถานที่"]]},
+  {id:22,cat:"Word Form",text:"The company's new customer service protocol has been praised for its _______ in handling complaints.",opts:["efficient","efficiency","efficiently","efficiencies"],ans:1,exp:"praised for its + noun ต้องการ noun\n• efficiency (n.) = ประสิทธิภาพ\n• efficient (adj.) ขยาย noun",vocab:[["efficiency","ประสิทธิภาพ (noun)"],["protocol","ระเบียบปฏิบัติ, โปรโตคอล"],["handle complaints","จัดการข้อร้องเรียน"]]},
+  {id:23,cat:"Preposition",text:"The new regulation will apply _______ all businesses with more than fifty full-time employees.",opts:["for","at","to","on"],ans:2,exp:"apply to = บังคับใช้กับ, ใช้กับ\n• เป็น fixed collocation\n• ไม่ใช้ apply for ในความหมายนี้ (apply for = สมัคร)",vocab:[["apply to","บังคับใช้กับ, ใช้กับ"],["regulation","กฎระเบียบ, ข้อบังคับ"],["full-time","เต็มเวลา"]]},
+  {id:24,cat:"Conjunction",text:"The marketing budget was cut by twenty percent, _______ the team still managed to exceed its targets.",opts:["therefore","because","so","however"],ans:3,exp:"however = อย่างไรก็ตาม แสดงความขัดแย้ง\n• therefore = ดังนั้น (ผล)\n• so = ดังนั้น (เชื่อม clause)\n• because = เพราะ",vocab:[["however","อย่างไรก็ตาม (conjunctive adverb)"],["exceed","เกิน, บรรลุเกินกว่า"],["target","เป้าหมาย"]]},
+  {id:25,cat:"Verb Tense",text:"The client _______ for over an hour before the conference call was finally connected.",opts:["waited","was waiting","has been waiting","had been waiting"],ans:3,exp:"before + Past Simple = Past Perfect Continuous (had been + V-ing)\nแสดงการกระทำต่อเนื่องในอดีตก่อนเหตุการณ์อื่น",vocab:[["had been waiting","Past Perfect Continuous — รอมาเป็นเวลานานก่อนหน้า"],["conference call","การประชุมทางโทรศัพท์/วิดีโอ"],["connect","เชื่อมต่อ"]]},
+  {id:26,cat:"Word Form",text:"The proposed merger was subject to _______ approval from both the government and the shareholders.",opts:["regulatory","regulate","regulation","regulatorily"],ans:0,exp:"ต้องการ adjective ขยาย noun approval\n• regulatory (adj.) = เกี่ยวกับกฎระเบียบ\n• regulation (n.) ไม่ขยาย noun โดยตรงในรูปนี้",vocab:[["regulatory","เกี่ยวกับกฎระเบียบ (adj.)"],["subject to","ขึ้นอยู่กับ, ต้องได้รับ"],["shareholder","ผู้ถือหุ้น"]]},
+  {id:27,cat:"Pronoun",text:"_______ of the two branch managers has submitted a satisfactory action plan for the upcoming audit, so both will need to revise their proposals.",opts:["Neither","Each","Both","Either"],ans:0,exp:"Neither of the two = ทั้งสองคนต่างก็ไม่ได้...\n• ใช้ singular verb (has)\n• Both = ทั้งสองคนได้ (positive)",vocab:[["neither of","ไม่มีคนใดในสอง"],["satisfactory","เป็นที่พอใจ, น่าพึงพอใจ"],["action plan","แผนปฏิบัติการ"]]},
+  {id:28,cat:"Preposition",text:"The training workshop will focus _______ developing employees' cross-cultural communication skills.",opts:["about","at","on","for"],ans:2,exp:"focus on = มุ่งเน้นที่\n• เป็น fixed collocation\n• focus on + V-ing = มุ่งเน้นการ...",vocab:[["focus on","มุ่งเน้นที่"],["cross-cultural","ข้ามวัฒนธรรม"],["communication skills","ทักษะการสื่อสาร"]]},
+  {id:29,cat:"Word Form",text:"The _______ of the new software system was more complex than the IT department had anticipated.",opts:["implement","implementation","implemented","implementable"],ans:1,exp:"ต้องการ noun เป็นประธาน\n• implementation (n.) = การนำไปใช้งาน\n• implement (v.) = นำไปใช้",vocab:[["implementation","การนำไปใช้งาน, การดำเนินการ (n.)"],["anticipate","คาดการณ์ล่วงหน้า"],["IT department","ฝ่ายเทคโนโลยีสารสนเทศ"]]},
+  {id:30,cat:"Verb Form",text:"Employees are encouraged _______ their performance goals with their supervisors at the start of each quarter.",opts:["discuss","discussed","to discuss","discussing"],ans:2,exp:"be encouraged to + V1 (to-infinitive) เป็น pattern บังคับ\n• ต่างจาก enjoy/recommend/suggest ที่ตามด้วย V-ing",vocab:[["be encouraged to","ได้รับการสนับสนุนให้..."],["performance goal","เป้าหมายผลการปฏิบัติงาน"],["quarter","ไตรมาส"]]},
+  {id:31,cat:"Conjunction",text:"_______ you complete the mandatory safety training, you will not be permitted to operate the equipment.",opts:["Even though","Now that","Unless","As long as"],ans:2,exp:"unless = ยกเว้นว่า แสดงเงื่อนไขเชิงลบ (negative condition)\n• unless you complete = ถ้าคุณไม่ทำ training → จะไม่ได้รับอนุญาต\n• as long as = ตราบเท่าที่ (positive condition)\n• now that = เมื่อตอนนี้...แล้ว (เหตุการณ์เกิดขึ้นแล้ว)\n• even though = แม้ว่า (ขัดแย้ง)",vocab:[["unless","ยกเว้นว่า (negative condition)"],["mandatory","บังคับ, จำเป็นต้องทำ"],["operate","ควบคุม, ใช้งาน (เครื่องจักร)"]]},
+  {id:32,cat:"Relative Clause",text:"The annual conference will be held in March, _______ the company traditionally unveils its new product lineup.",opts:["when","which","that","where"],ans:0,exp:"when ใช้แทนช่วงเวลา (March) ทำหน้าที่ relative adverb of time\n• which/that ใช้แทนสิ่งของ ไม่ใช่เวลา\n• where ใช้แทนสถานที่",vocab:[["when","ซึ่ง...ในช่วงเวลานั้น (relative adverb of time)"],["unveil","เปิดตัว, เผยโฉม"],["product lineup","รายการสินค้า"]]},
+  {id:33,cat:"Word Form",text:"The factory has _______ updated its safety protocols to comply with new industry standards.",opts:["comprehensive","comprehend","comprehensively","comprehension"],ans:2,exp:"ต้องการ adverb ขยาย verb updated\n• comprehensively (adv.) = อย่างครอบคลุม\n• comprehensive (adj.) ขยาย noun",vocab:[["comprehensively","อย่างครอบคลุม (adv.)"],["comply with","ปฏิบัติตาม"],["industry standards","มาตรฐานอุตสาหกรรม"]]},
+  {id:34,cat:"Preposition",text:"The sales figures for Q3 fell short _______ expectations due to weaker-than-expected consumer spending.",opts:["of","from","in","on"],ans:0,exp:"fall short of = ต่ำกว่า, ไม่ถึง\n• เป็น fixed expression\n• ไม่ใช้ fall short from",vocab:[["fall short of","ต่ำกว่า, ไม่ถึงเป้า"],["consumer spending","การใช้จ่ายของผู้บริโภค"],["weaker-than-expected","อ่อนแอกว่าที่คาดไว้"]]},
+  {id:35,cat:"Verb Tense",text:"The marketing campaign _______ when the CEO decided to change the brand positioning strategy.",opts:["had already launched","was already launching","was already launched","had already been launched"],ans:3,exp:"ต้องการ Past Perfect Passive เพราะ campaign ถูกกระทำ (launched)\nและเกิดก่อนที่ CEO ตัดสินใจ\n• had already been launched = ถูก launch ไปแล้ว",vocab:[["had already been launched","Past Perfect Passive — ถูก launch ไปก่อนแล้ว"],["brand positioning","การวางตำแหน่งแบรนด์"],["strategy","กลยุทธ์"]]},
+  {id:36,cat:"Word Form",text:"The company's _______ expansion into new markets contributed significantly to its revenue growth last year.",opts:["aggression","aggressive","aggressively","aggressiveness"],ans:1,exp:"ต้องการ adjective ขยาย noun expansion\n• aggressive (adj.) = เชิงรุก, กล้าได้กล้าเสีย\n• aggressively (adv.) ขยาย verb",vocab:[["aggressive","เชิงรุก, กล้าได้กล้าเสีย (adj.)"],["expansion","การขยายตัว"],["revenue growth","การเติบโตของรายได้"]]},
+  {id:37,cat:"Pronoun",text:"The new HR guidelines apply to _______ who joined the company after January first of this year.",opts:["anyone","someone","everyone","no one"],ans:0,exp:"anyone who = ผู้ใดก็ตามที่\n• ใช้ในประโยค general condition\n• anyone เหมาะกว่าในบริบท policy/rule ที่เน้นว่า ไม่ว่าใครก็ตาม",vocab:[["anyone who","ผู้ใดก็ตามที่..."],["HR guidelines","แนวปฏิบัติด้านทรัพยากรบุคคล"],["apply to","บังคับใช้กับ"]]},
+  {id:38,cat:"Preposition",text:"The new branch office is in close _______ to the main train station, making it highly accessible.",opts:["proximity","distance","relation","regard"],ans:0,exp:"in close proximity to = ในระยะใกล้กับ\n• เป็น formal fixed expression\n• ใกล้เคียงกับ near แต่เป็นทางการกว่า",vocab:[["in close proximity to","ในระยะใกล้กับ (formal)"],["accessible","เข้าถึงได้ง่าย"],["main train station","สถานีรถไฟหลัก"]]},
+  {id:39,cat:"Verb Form",text:"The auditors recommended that the company _______ its internal controls before the end of the fiscal year.",opts:["strengthens","strengthen","strengthened","strengthening"],ans:1,exp:"Subjunctive หลัง recommend that + subject + base verb (ไม่ผัน)\n• strengthen ไม่เติม s แม้ subject จะเป็น singular",vocab:[["subjunctive: recommend that + V1","อารมณ์สมมติหลัง recommend"],["internal controls","การควบคุมภายใน"],["fiscal year","ปีงบประมาณ"]]},
+  {id:40,cat:"Word Form",text:"The company's decision to relocate its manufacturing plant was met with considerable _______ from local workers.",opts:["oppose","opponent","opposing","opposition"],ans:3,exp:"met with + noun ต้องการ noun\n• opposition (n.) = การต่อต้าน\n• opponent (n.) = ฝ่ายตรงข้าม (คน)\n• oppose (v.) = ต่อต้าน",vocab:[["opposition","การต่อต้าน (n.)"],["relocate","ย้ายที่ตั้ง"],["manufacturing plant","โรงงานผลิต"]]}
+];
+
+const LETTERS = ['A','B','C','D'];
+let cur = 0;
+const userAns = Array(Q.length).fill(null);
+const answered = Array(Q.length).fill(false);
+
+function renderQ(idx){
+  const q = Q[idx];
+  document.getElementById('q-num-label').textContent = 'Question '+(idx+1)+' of '+Q.length;
+  document.getElementById('q-cat-label').textContent = q.cat;
+
+  const txt = q.text.replace('_______','<span class="q-blank">_______</span>');
+  document.getElementById('q-text').innerHTML = txt;
+
+  const wrap = document.getElementById('opts-wrap');
+  wrap.innerHTML = '';
+  q.opts.forEach((opt,i)=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    div.id = 'opt-'+i;
+    div.innerHTML = `<div class="opt-letter">${LETTERS[i]}</div><div class="opt-text">${opt}</div>`;
+    if(!answered[idx]){
+      div.onclick = () => selectOpt(idx, i);
+    } else {
+      div.style.cursor = 'default';
+      if(i === q.ans) div.classList.add('correct');
+      else if(i === userAns[idx] && userAns[idx] !== q.ans) div.classList.add('wrong');
+    }
+    if(userAns[idx] === i && !answered[idx]) div.classList.add('selected');
+    wrap.appendChild(div);
+  });
+
+  const expWrap = document.getElementById('exp-wrap');
+  if(answered[idx]){
+    expWrap.classList.add('show');
+    document.getElementById('exp-text').textContent = q.exp;
+    const vl = document.getElementById('vocab-list');
+    vl.innerHTML = '';
+    q.vocab.forEach(v=>{
+      vl.innerHTML += `<div class="vocab-item"><div class="vocab-term">${v[0]}</div><div class="vocab-def">${v[1]}</div></div>`;
+    });
+  } else {
+    expWrap.classList.remove('show');
+  }
+
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').textContent = idx === Q.length-1 ? 'ดูผลลัพธ์ →' : 'ถัดไป →';
+  document.getElementById('btn-skip').style.display = answered[idx] ? 'none' : '';
+
+  updateStats();
+}
+
+function selectOpt(qIdx, optIdx){
+  if(answered[qIdx]) return;
+  userAns[qIdx] = optIdx;
+  const q = Q[qIdx];
+  answered[qIdx] = true;
+
+  document.querySelectorAll('.opt').forEach((el,i)=>{
+    el.onclick = null;
+    el.style.cursor = 'default';
+    if(i === q.ans) el.classList.add('correct');
+    else if(i === optIdx && optIdx !== q.ans) el.classList.add('wrong');
+    el.classList.remove('selected');
+  });
+
+  const expWrap = document.getElementById('exp-wrap');
+  expWrap.classList.add('show');
+  document.getElementById('exp-text').textContent = q.exp;
+  const vl = document.getElementById('vocab-list');
+  vl.innerHTML = '';
+  q.vocab.forEach(v=>{
+    vl.innerHTML += `<div class="vocab-item"><div class="vocab-term">${v[0]}</div><div class="vocab-def">${v[1]}</div></div>`;
+  });
+
+  document.getElementById('btn-skip').style.display = 'none';
+  updateStats();
+}
+
+function skipQ(){
+  answered[cur] = true;
+  userAns[cur] = null;
+  renderQ(cur);
+}
+
+function go(dir){
+  if(dir === 1 && cur === Q.length-1){
+    showResult(); return;
+  }
+  const next = cur + dir;
+  if(next < 0 || next >= Q.length) return;
+  cur = next;
+  renderQ(cur);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateStats(){
+  const done = answered.filter(Boolean).length;
+  const correct = Q.filter((q,i)=>answered[i] && userAns[i]===q.ans).length;
+  const wrong = Q.filter((q,i)=>answered[i] && userAns[i]!==null && userAns[i]!==q.ans).length;
+
+  document.getElementById('stat-score').textContent = correct+' / '+Q.length;
+  document.getElementById('stat-q').textContent = (cur+1)+' / '+Q.length;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+
+  const pct = Math.round(done/Q.length*100);
+  document.getElementById('prog-fill').style.width = Math.max(2.5,pct)+'%';
+  document.getElementById('prog-done').textContent = done+' / '+Q.length+' answered';
+  document.getElementById('prog-pct').textContent = pct+'%';
+}
+
+function showResult(){
+  document.getElementById('q-card').style.display='none';
+  document.getElementById('nav-row').style.display='none';
+  document.getElementById('result-screen').classList.add('show');
+
+  const correct = Q.filter((q,i)=>answered[i] && userAns[i]===q.ans).length;
+  const wrong = Q.filter((q,i)=>answered[i] && userAns[i]!==null && userAns[i]!==q.ans).length;
+  const skip = Q.filter((q,i)=>answered[i] && userAns[i]===null).length;
+  const pct = Math.round(correct/Q.length*100);
+
+  document.getElementById('res-pct').textContent = pct+'%';
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skip;
+
+  let title, msg;
+  if(pct>=90){title='Excellent! 🎉';msg='ยอดเยี่ยมมาก! คุณพร้อมสอบ TOEIC แล้ว';}
+  else if(pct>=75){title='Very Good! 👍';msg='ทำได้ดีมาก! ฝึกเพิ่มอีกนิดก็พร้อมสอบแล้ว';}
+  else if(pct>=60){title='Good effort! 📚';msg='พอใช้ได้ ลองทบทวนไวยากรณ์ที่ผิดและฝึกเพิ่ม';}
+  else{title='Keep practicing! 💪';msg='ยังต้องฝึกเพิ่มอีกหน่อย ลองทบทวนเนื้อหาและทำใหม่อีกครั้ง';}
+
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-msg').textContent = msg;
+
+  const cats = {};
+  Q.forEach((q,i)=>{
+    if(!cats[q.cat]) cats[q.cat]={total:0,correct:0};
+    cats[q.cat].total++;
+    if(answered[i] && userAns[i]===q.ans) cats[q.cat].correct++;
+  });
+
+  const cr = document.getElementById('cat-rows');
+  cr.innerHTML = '';
+  Object.entries(cats).sort((a,b)=>b[1].correct/b[1].total - a[1].correct/a[1].total).forEach(([cat,d])=>{
+    const p = Math.round(d.correct/d.total*100);
+    cr.innerHTML += `<div class="cat-row">
+      <div class="cat-name">${cat}</div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:${p}%;background:${p>=75?'var(--green)':p>=50?'var(--amber)':'var(--rose)'}"></div></div>
+      <div class="cat-score">${d.correct}/${d.total}</div>
+    </div>`;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showAllAnswers(){
+  document.getElementById('result-screen').classList.remove('show');
+  const aa = document.getElementById('all-answers');
+  aa.classList.add('show');
+  const list = document.getElementById('all-answers-list');
+  list.innerHTML = '';
+
+  Q.forEach((q,i)=>{
+    const ua = userAns[i];
+    const isCorrect = ua===q.ans;
+    const isSkip = ua===null && answered[i];
+    const statusClass = isSkip?'skip':isCorrect?'ok':'no';
+    const statusTxt = isSkip?'—':isCorrect?'✓':'✗';
+
+    list.innerHTML += `<div class="ans-q">
+      <div class="ans-q-head">
+        <div class="ans-status ${statusClass}">${statusTxt}</div>
+        <div class="ans-q-num">Q${i+1}</div>
+        <div class="ans-q-cat">${q.cat}</div>
+      </div>
+      <div class="ans-q-body">
+        <div class="ans-q-text">${q.text.replace('_______','[ '+q.opts[q.ans]+' ]')}</div>
+        <div class="ans-detail">
+          <div class="ans-detail-item"><span class="ans-detail-lbl">คำตอบถูก:</span><span class="ans-detail-val ok">${q.opts[q.ans]}</span></div>
+          ${ua!==null?`<div class="ans-detail-item"><span class="ans-detail-lbl">คำตอบคุณ:</span><span class="ans-detail-val ${isCorrect?'ok':'no'}">${q.opts[ua]}</span></div>`:''}
+        </div>
+        <div class="ans-exp">${q.exp}</div>
+      </div>
+    </div>`;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToResult(){
+  document.getElementById('all-answers').classList.remove('show');
+  document.getElementById('result-screen').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartQuiz(){
+  for(let i=0;i<Q.length;i++){userAns[i]=null;answered[i]=false;}
+  cur=0;
+  document.getElementById('q-card').style.display='';
+  document.getElementById('nav-row').style.display='';
+  document.getElementById('result-screen').classList.remove('show');
+  document.getElementById('all-answers').classList.remove('show');
+  renderQ(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+window.addEventListener('scroll',()=>{
+  const btn = document.getElementById('scroll-top-btn');
+  btn.classList.toggle('show', window.scrollY > 300);
+});
+
+renderQ(0);
+</script>
+</body>
+</html>
